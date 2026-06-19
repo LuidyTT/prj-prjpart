@@ -8,6 +8,7 @@ import com.prjpart.factory.MaquinaFactory;
 import com.prjpart.iterator.SensorIterator;
 import com.prjpart.model.Fazenda;
 import com.prjpart.model.Trator;
+import com.prjpart.template.Algodao;
 import com.prjpart.template.Milho;
 import com.prjpart.template.Soja;
 
@@ -23,18 +24,23 @@ public class Main {
         t1.ligar();
         Trator t2 = MaquinaFactory.criar("NEW_HOLLAND");
         t2.ligar();
+        Trator t3 = MaquinaFactory.criar("CASE");
+        t3.ligar();
 
         System.out.println("\n=== DECORATOR - Sensores ===");
         t1.adicionarSensor(new IADecorator(new GPSDecorator(new SensorBasico())));
         t1.adicionarSensor(new GPSDecorator(new SensorBasico()));
         t2.adicionarSensor(new ClimaDecorator(new SensorBasico()));
+        t3.adicionarSensor(new IADecorator(new SensorBasico()));
 
         fazenda.adicionarTrator(t1);
         fazenda.adicionarTrator(t2);
+        fazenda.adicionarTrator(t3);
 
         System.out.println("\n=== TEMPLATE METHOD - Colheita ===");
         t1.colher(new Soja());
         t2.colher(new Milho());
+        t3.colher(new Algodao());
 
         System.out.println("\n=== ITERATOR - Sensores do " + t1.getNome() + " ===");
         SensorIterator it = t1.getSensorIterator();

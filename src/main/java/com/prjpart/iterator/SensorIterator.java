@@ -1,8 +1,9 @@
 package com.prjpart.iterator;
 
 import com.prjpart.decorator.Sensor;
+import java.util.Iterator;
 
-public class SensorIterator {
+public class SensorIterator implements Iterator<Sensor> {
 
     private Sensor[] sensores;
     private int posicao;
@@ -14,10 +15,12 @@ public class SensorIterator {
         this.total = total;
     }
 
+    @Override
     public boolean hasNext() {
         return posicao < total;
     }
 
+    @Override
     public Sensor next() {
         return sensores[posicao++];
     }

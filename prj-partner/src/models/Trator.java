@@ -4,7 +4,6 @@
  */
 package models;
 
-import factory.Maquina;
 import java.util.ArrayList;
 import java.util.List;
 

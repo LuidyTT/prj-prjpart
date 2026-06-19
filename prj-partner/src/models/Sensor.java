@@ -1,8 +1,10 @@
 package models;
 
-public class Sensor {
-    
-   private ISensor[] sensores;
+import java.util.Iterator;
+
+public class Sensor implements Iterator<ISensor> {
+
+    private ISensor[] sensores;
     private int posicao;
     private int total;
 
@@ -12,12 +14,13 @@ public class Sensor {
         this.total = total;
     }
 
+    @Override
     public boolean hasNext() {
         return posicao < total;
     }
 
+    @Override
     public ISensor next() {
         return sensores[posicao++];
     }
-
 }
